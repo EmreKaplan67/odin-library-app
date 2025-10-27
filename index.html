@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <link rel="stylesheet" href="styles.css" />
+    <script src="script.js" defer></script>
+    <title>My Library</title>
+  </head>
+  <body>
+    <header>
+      <div class="header-logo">
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24">
+          <title>bookshelf</title>
+          <path
+            d="M9 3V18H12V3H9M12 5L16 18L19 17L15 4L12 5M5 5V18H8V5H5M3 19V21H21V19H3Z"
+          />
+        </svg>
+        <span class="header-title">My Library</span>
+      </div>
+      <button id="add-book">Add Book</button>
+    </header>
+    <main>
+        <table>
+            <thead>
+                <tr id="table-header">
+                    <th>Title</th>
+                    <th>Author</th>
+                    <th>Pages</th>
+                    <th>Read</th>
+                    <th>Actions</th>
+                </tr>
+            </thead>
+            <tbody id="table-body"></tbody>
+        </table>
+    </main>
+
+    <!-- Add Book Modal -->
+    <dialog id="addBookModal" closedby="any">
+        <form method="dialog">
+            <h2>Add a new book</h2>
+            <div class="form-group">
+                <label for="title">Title:</label>
+                <input type="text" id="title" name="title" required minlength="3">
+            </div>
+            <div class="form-group">
+                <label for="author">Author:</label>
+                <input type="text" id="author" name="author" required minlength="3">
+            </div>
+            <div class="form-group">
+                <label for="pages">Pages:</label>
+                <input type="number" id="pages" name="pages" required min="1">
+            </div>
+            <div class="checkbox-group">
+                <label for="read">Mark as read:</label>
+                <input type="checkbox" id="read" name="read">
+            </div>
+            <div class="modal-actions">
+                <button type="submit" value="add">Add Book</button>
+                <button type="submit" value="cancel" formnovalidate>Cancel</button>
+            </div>
+        </form>
+    </dialog>
+
+    <!-- Delete Book Modal -->
+    <dialog id="deleteBookModal" closedby="any">
+        <form method="dialog">
+            <h2>Confirm Delete</h2>
+            <p>Are you sure you want to remove this book?</p>
+            <div class="modal-actions">
+                <button type="submit" value="confirm">Delete Book</button>
+                <button type="submit" value="cancel" formnovalidate>Cancel</button>
+            </div>
+        </form>
+    </dialog>
+    
+  </body>
+</html>
